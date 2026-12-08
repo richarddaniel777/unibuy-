@@ -45,19 +45,19 @@ export function Footer() {
 
           <nav
             aria-label="Footer navigation"
-            className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 sm:gap-x-10"
+            className="grid grid-cols-3 gap-x-3 gap-y-8 sm:gap-x-10"
           >
             {footerGroups.map((group) => (
               <div key={group.heading} className="min-w-0">
-                <h2 className="text-sm font-semibold leading-5 text-foreground">
+                <h2 className="text-xs font-semibold leading-4 text-foreground sm:text-sm sm:leading-5">
                   {group.heading}
                 </h2>
-                <ul className="mt-4 grid gap-3">
+                <ul className="mt-3 grid gap-2 sm:mt-4 sm:gap-3">
                   {group.links.map((link) => (
                     <li key={link.href + link.label}>
                       <Link
                         href={link.href}
-                        className="break-words text-sm leading-5 text-muted transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        className="break-words text-xs leading-4 text-muted transition-colors hover:text-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-sm sm:leading-5"
                       >
                         {link.label}
                       </Link>
@@ -69,8 +69,8 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-sm leading-5 text-muted sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
-          <span>© UniBuy</span>
+        <div className="mt-10 flex items-center justify-between gap-3 border-t border-border pt-6 text-xs leading-4 text-muted sm:mt-12 sm:text-sm sm:leading-5">
+          <span>© 2026 UniBuy. All rights reserved.</span>
           <span>Made with love for campus life.</span>
         </div>
       </Container>

@@ -42,8 +42,12 @@
   --text-6xl--line-height: 4rem;
   --text-hero: 5.5rem;
   --text-hero--line-height: 1;
+  --text-hero-mobile: 2rem;
+  --text-hero-mobile--line-height: 2rem;
 
   --spacing: 0.25rem;
+  --spacing-hero-mobile: 35rem;
+  --spacing-hero-desktop: 53rem;
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 10px;

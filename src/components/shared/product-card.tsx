@@ -6,9 +6,10 @@ import { useState } from "react";
 import type { ProductCondition } from "../ui/badge";
 import { Badge } from "../ui/badge";
 import { Card } from "../ui/card";
+import { MissingImagePlaceholder } from "./missing-image-placeholder";
 
 export type ProductCardProps = {
-  imageSrc: string;
+  imageSrc?: string;
   imageAlt: string;
   title: string;
   price: number;
@@ -54,14 +55,20 @@ export function ProductCard({
   return (
     <Card className="group flex h-full flex-col">
       <div className="relative aspect-square w-full overflow-hidden bg-subtle">
-        <Image
-          src={imageSrc}
-          alt={imageAlt}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover transition-transform duration-200 group-hover:scale-105"
-        />
-        <div className="absolute left-4 top-4">
+        {imageSrc ? (
+          <Image
+            src={imageSrc}
+            alt={imageAlt}
+            width={480}
+            height={480}
+            loading="lazy"
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+            className="size-full object-cover"
+          />
+        ) : (
+          <MissingImagePlaceholder name={imageAlt} className="absolute inset-0" />
+        )}
+        <div className="absolute left-3 top-3">
           <Badge condition={condition} />
         </div>
         <button
@@ -69,7 +76,7 @@ export function ProductCard({
           onClick={handleAddToCart}
           aria-pressed={addedToCart}
           aria-label={addedToCart ? `Remove ${title} from cart` : `Add ${title} to cart`}
-          className="absolute right-4 top-4 inline-flex size-10 items-center justify-center rounded-full bg-surface text-foreground shadow-card transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:text-primary"
+          className="absolute right-3 top-3 inline-flex size-9 items-center justify-center rounded-full bg-surface text-foreground shadow-card transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:text-primary"
         >
           <svg
             aria-hidden="true"
@@ -83,28 +90,30 @@ export function ProductCard({
           </svg>
         </button>
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-3 p-4 sm:p-6">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 p-3 sm:gap-3 sm:p-5">
         {href ? (
-          <Link
-            href={href}
-            className="line-clamp-2 min-h-12 rounded-sm text-base font-semibold leading-6 text-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            {title}
-          </Link>
+          <h3>
+            <Link
+              href={href}
+              className="line-clamp-2 min-h-10 rounded-sm text-sm font-semibold leading-5 text-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {title}
+            </Link>
+          </h3>
         ) : (
-          <h2 className="line-clamp-2 min-h-12 text-base font-semibold leading-6 text-foreground">
+          <h3 className="line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-foreground">
             {title}
-          </h2>
+          </h3>
         )}
-        <p className="text-xl font-bold leading-7 text-primary">
+        <p className="text-lg font-bold leading-6 text-primary sm:text-xl sm:leading-7">
           {nairaFormatter.format(price)}
         </p>
-        <p className="flex min-w-0 items-center gap-2 text-sm leading-5 text-muted">
+        <p className="flex min-w-0 items-center gap-1 text-xs leading-4 text-muted">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
             fill="none"
-            className="size-4 shrink-0"
+            className="size-3 shrink-0"
             stroke="currentColor"
             strokeWidth="1.7"
           >
@@ -116,19 +125,19 @@ export function ProductCard({
             role="img"
             viewBox="0 0 24 24"
             fill="none"
-            className="size-4 shrink-0 text-primary"
+            className="size-3 shrink-0 text-primary"
             stroke="currentColor"
             strokeWidth="2"
           >
             <path d="m5 12 4 4L19 6" />
           </svg>
         </p>
-        <div className="mt-auto flex min-w-0 items-center gap-2 border-t border-border pt-3 text-sm leading-5 text-muted">
+        <div className="mt-auto flex min-w-0 items-center gap-1 border-t border-border pt-3 text-xs leading-4 text-muted">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
             fill="none"
-            className="size-4 shrink-0"
+            className="size-3 shrink-0"
             stroke="currentColor"
             strokeWidth="1.7"
           >

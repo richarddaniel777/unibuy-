@@ -7,8 +7,9 @@ import { Logo } from "./logo";
 const links = [
   { label: "Marketplace", href: "/marketplace" },
   { label: "Explore Stores", href: "/stores" },
+  { label: "Categories", href: "/categories" },
   { label: "How It Works", href: "/how-it-works" },
-  { label: "Login", href: "/login" },
+  { label: "Pricing", href: "/pricing" },
 ];
 
 export function Navbar() {
@@ -18,9 +19,9 @@ export function Navbar() {
     <header className="relative z-10 w-full border-b border-border bg-surface">
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex w-full max-w-content items-center justify-between gap-4 px-6 py-4 sm:px-8"
+        className="mx-auto flex w-full max-w-content items-center justify-between gap-3 px-4 py-3 sm:px-8 sm:py-4 lg:py-8"
       >
-        <Logo className="shrink-0" imageClassName="w-32 sm:w-40" />
+        <Logo className="shrink-0" imageClassName="w-32 sm:w-40 lg:w-48" />
 
         <div className="hidden items-center gap-6 lg:flex">
           {links.map((link) => (
@@ -33,16 +34,29 @@ export function Navbar() {
             </Link>
           ))}
           <Link
+            href="/login"
+            className="ml-64 rounded-sm text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          >
+            Log in
+          </Link>
+          <Link
             href="/signup"
             className="inline-flex min-h-11 items-center justify-center rounded-md border border-primary bg-primary px-6 py-2.5 text-base font-semibold text-surface shadow-button transition-colors hover:border-primary-dark hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            Get Started
+            Get Started <span aria-hidden="true">→</span>
           </Link>
         </div>
 
+        <Link
+          href="/signup"
+          className="ml-auto inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-primary bg-primary px-4 text-sm font-semibold text-surface shadow-button transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+        >
+          Get Started <span aria-hidden="true">→</span>
+        </Link>
+
         <button
           type="button"
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-foreground hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-transparent bg-surface text-foreground hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
