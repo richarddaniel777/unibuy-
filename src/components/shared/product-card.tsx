@@ -132,7 +132,7 @@ export function ProductCard({
             <path d="m5 12 4 4L19 6" />
           </svg>
         </p>
-        <div className="mt-auto flex min-w-0 items-center gap-1 border-t border-border pt-3 text-xs leading-4 text-muted">
+        <div className="mt-auto flex min-w-0 flex-wrap items-center gap-1 border-t border-border pt-3 text-xs leading-4 text-muted">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -144,11 +144,11 @@ export function ProductCard({
             <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
             <circle cx="12" cy="10" r="2.5" />
           </svg>
-          <span className="min-w-0 break-words">{location}</span>
+          <span className="min-w-0 shrink-0 whitespace-nowrap">{location}</span>
           {href && (
             <Link
               href={href}
-              className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-sm text-xs font-medium leading-4 text-primary hover:text-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="ml-auto inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-sm text-xs font-medium leading-4 text-primary hover:text-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               View Product
               <span aria-hidden="true">→</span>

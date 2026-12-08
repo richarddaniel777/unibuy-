@@ -59,6 +59,7 @@
   --shadow-floating: 0 8px 24px rgb(23 19 31 / 10%);
 
   --container-content: 1420px;
+  --breakpoint-xs: 25rem;
   --breakpoint-sm: 640px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;

@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { MissingImagePlaceholder } from "@/components/shared/missing-image-placeholder";
 import { LandingIcon } from "./icon";
 
 const studentColors = ["bg-accent", "bg-primary", "bg-success", "bg-primary-dark"];
@@ -7,10 +7,13 @@ const studentColors = ["bg-accent", "bg-primary", "bg-success", "bg-primary-dark
 export function Hero() {
   return (
     <section className="relative isolate min-h-hero-mobile overflow-hidden bg-primary-wash xl:min-h-hero-desktop">
-      <MissingImagePlaceholder
-        name="campus-shopping-hero"
-        hero
-        className="absolute inset-0 -z-10"
+      <Image
+        src="/assets/student-shopping-cozy-desk-hero.png"
+        alt=""
+        fill
+        preload
+        sizes="100vw"
+        className="-z-10 object-cover object-center"
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-surface/95 via-surface/75 to-surface/25" />
       <div className="mx-auto flex min-h-hero-mobile max-w-content items-start px-6 py-10 sm:px-8 xl:min-h-hero-desktop xl:items-center xl:py-16">

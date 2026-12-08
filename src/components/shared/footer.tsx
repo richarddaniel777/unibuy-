@@ -35,7 +35,7 @@ export function Footer() {
       <Container className="py-12 sm:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
           <div className="max-w-sm">
-            <Logo imageClassName="w-40 sm:w-48" />
+            <Logo imageClassName="h-12 w-40 sm:h-14 sm:w-48" />
             <p className="mt-4 text-sm leading-6 text-muted">
               Made for students. Built for possibilities.
               <br />

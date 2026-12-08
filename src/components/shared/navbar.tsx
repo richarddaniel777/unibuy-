@@ -16,10 +16,10 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="relative z-10 w-full border-b border-border bg-surface">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-surface shadow-card">
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex w-full max-w-content items-center justify-between gap-3 px-4 py-3 sm:px-8 sm:py-4 lg:py-8"
+        className="mx-auto flex w-full max-w-content items-center justify-between gap-3 px-4 py-2 sm:px-8 sm:py-3 lg:py-4"
       >
         <Logo className="shrink-0" imageClassName="w-32 sm:w-40 lg:w-48" />
 
