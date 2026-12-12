@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Standards
 
-- Read /docs/STANDARDS.md before every task and follow it. It covers security, SEO and scalability.
+- Read "C:\Users\Richard Ej\Documents\unibuy-\STANDARDS.md" before every task and follow it. It covers security, SEO and scalability.
 - Every new table needs row-level security and explicit grants in the same migration.
 - Never trust the client. Validate all input on the server with Zod, and check the user with supabase.auth.getUser() on the server for every protected action.
 - Public pages are server-rendered with unique metadata, a canonical URL, and structured data where relevant. Private pages (dashboard, admin, login, sign-up) are noindex.
