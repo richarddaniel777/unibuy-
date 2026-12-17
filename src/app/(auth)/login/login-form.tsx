@@ -133,6 +133,13 @@ export function LoginForm({ next, notice }: LoginFormProps) {
         onChange={(event) => updateField("password", event.currentTarget.value)}
       />
 
+      <Link
+        href="/forgot-password"
+        className="justify-self-end text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        Forgot password?
+      </Link>
+
       <button
         type="button"
         aria-pressed={showPassword}

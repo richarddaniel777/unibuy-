@@ -28,6 +28,13 @@ function redirectWithCookies(
 export async function proxy(request: NextRequest) {
   const { response, user } = await updateSession(request);
   const { pathname, search } = request.nextUrl;
+  if (pathname === "/reset-password" && !user) {
+    return redirectWithCookies(
+      response,
+      new URL("/forgot-password?error=link_invalid", request.url),
+    );
+  }
+
   const isProtectedPath =
     isPathOrChild(pathname, "/dashboard") ||
     isPathOrChild(pathname, "/onboarding");

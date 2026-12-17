@@ -19,6 +19,10 @@ export const loginSchema = z.object({
   password: passwordSchema,
 });
 
+export const forgotPasswordSchema = z.object({
+  email: emailSchema,
+});
+
 export const signUpSchema = loginSchema
   .extend({
     confirmPassword: z.string(),

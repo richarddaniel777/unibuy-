@@ -5,6 +5,7 @@ type LoginSearchParams = {
   next?: string | string[];
   confirmed?: string | string[];
   error?: string | string[];
+  reset?: string | string[];
 };
 
 type LoginContentProps = {
@@ -19,7 +20,10 @@ export async function LoginContent({ searchParams }: LoginContentProps) {
   const query = await searchParams;
   const confirmationError = firstValue(query.error) === "confirm_failed";
   const confirmedCheck = firstValue(query.confirmed) === "check";
-  const notice = confirmationError
+  const passwordReset = firstValue(query.reset) === "success";
+  const notice = passwordReset
+    ? "Your password was updated. Log in with your new password."
+    : confirmationError
     ? "That confirmation link did not work. Please log in or request a new one."
     : confirmedCheck
       ? "If you have confirmed your email, you can log in now."

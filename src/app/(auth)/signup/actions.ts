@@ -1,10 +1,19 @@
 "use server";
 
+import { z } from "zod";
+import { TERMS_VERSION } from "@/lib/legal";
 import { createClient } from "@/lib/supabase/server";
 import { signUpSchema, type SignUpInput } from "@/lib/validation/auth";
 import { headers } from "next/headers";
 
-type SignUpField = keyof SignUpInput;
+const signUpWithConsentSchema = signUpSchema.extend({
+  acceptTerms: z.boolean().refine((accepted) => accepted, {
+    message: "You must accept the Terms and Privacy Policy",
+  }),
+});
+
+type SignUpInputWithConsent = SignUpInput & { acceptTerms: boolean };
+type SignUpField = keyof SignUpInputWithConsent;
 
 export type SignUpActionResult =
   | { status: "success"; message: string }
@@ -19,16 +28,16 @@ const GENERIC_FAILURE =
   "We couldn't create your account right now. Please try again.";
 
 export async function signUpAction(
-  input: SignUpInput,
+  input: SignUpInputWithConsent,
   captchaToken: string,
 ): Promise<SignUpActionResult> {
-  const parsedInput = signUpSchema.safeParse(input);
+  const parsedInput = signUpWithConsentSchema.safeParse(input);
 
   if (!parsedInput.success) {
     const flattenedErrors = parsedInput.error.flatten().fieldErrors;
     const fieldErrors: Partial<Record<SignUpField, string>> = {};
 
-    for (const field of ["email", "password", "confirmPassword"] as const) {
+    for (const field of ["email", "password", "confirmPassword", "acceptTerms"] as const) {
       const message = flattenedErrors[field]?.[0];
       if (message) fieldErrors[field] = message;
     }
@@ -70,6 +79,7 @@ export async function signUpAction(
       options: {
         emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback?next=/onboarding`,
         captchaToken,
+        data: { terms_version: TERMS_VERSION },
       },
     });
 

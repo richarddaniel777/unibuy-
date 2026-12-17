@@ -9,10 +9,13 @@ import { publicEnv } from "@/lib/utils/env.public";
 import type { SignUpInput } from "@/lib/validation/auth";
 import { signUpAction, type SignUpActionResult } from "./actions";
 
-const EMPTY_FIELDS: SignUpInput = {
+type SignUpFormFields = SignUpInput & { acceptTerms: boolean };
+
+const EMPTY_FIELDS: SignUpFormFields = {
   email: "",
   password: "",
   confirmPassword: "",
+  acceptTerms: false,
 };
 
 export function SignUpForm() {
@@ -25,7 +28,7 @@ export function SignUpForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [result, setResult] = useState<SignUpActionResult | null>(null);
   const [fieldErrors, setFieldErrors] = useState<
-    Partial<Record<keyof SignUpInput, string>>
+    Partial<Record<keyof SignUpFormFields, string>>
   >({});
   const turnstileRef = useRef<TurnstileInstance | undefined>(undefined);
   const submittingRef = useRef(false);
@@ -46,9 +49,15 @@ export function SignUpForm() {
     return () => mediaQuery.removeEventListener("change", updateWidgetSize);
   }, []);
 
-  function updateField(field: keyof SignUpInput, value: string) {
+  function updateField(field: "email" | "password" | "confirmPassword", value: string) {
     setFields((current) => ({ ...current, [field]: value }));
     setFieldErrors((current) => ({ ...current, [field]: undefined }));
+    setResult(null);
+  }
+
+  function updateAcceptTerms(checked: boolean) {
+    setFields((current) => ({ ...current, acceptTerms: checked }));
+    setFieldErrors((current) => ({ ...current, acceptTerms: undefined }));
     setResult(null);
   }
 
@@ -146,6 +155,36 @@ export function SignUpForm() {
         {showPasswords ? "Hide passwords" : "Show passwords"}
       </button>
 
+      <div className="grid gap-2">
+        <div className="flex items-start gap-3">
+          <input
+            id="signup-accept-terms"
+            name="acceptTerms"
+            type="checkbox"
+            checked={fields.acceptTerms}
+            onChange={(event) => updateAcceptTerms(event.currentTarget.checked)}
+            aria-invalid={Boolean(fieldErrors.acceptTerms)}
+            aria-describedby={fieldErrors.acceptTerms ? "signup-terms-error" : undefined}
+            className="mt-1 size-4 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          />
+          <label htmlFor="signup-accept-terms" className="text-sm leading-5 text-foreground">
+            I agree to the{" "}
+            <Link href="/terms" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">
+              Terms of Service
+            </Link>{" "}
+            and{" "}
+            <Link href="/privacy" target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">
+              Privacy Policy
+            </Link>
+          </label>
+        </div>
+        {fieldErrors.acceptTerms && (
+          <p id="signup-terms-error" className="text-sm leading-5 text-primary" role="alert">
+            {fieldErrors.acceptTerms}
+          </p>
+        )}
+      </div>
+
       <div className="grid min-w-0 gap-3">
         <span className="text-sm font-medium text-foreground">
           Security check
@@ -190,11 +229,16 @@ export function SignUpForm() {
         type="submit"
         size="lg"
         loading={isSubmitting}
-        disabled={isSubmitting || !siteKey}
+        disabled={isSubmitting || !siteKey || !fields.acceptTerms}
         className="w-full"
       >
         {isSubmitting ? "Creating account…" : "Create account"}
       </Button>
+      {(isSubmitting || !siteKey || !fields.acceptTerms) && (
+        <p className="-mt-3 text-center text-xs leading-4 text-muted">
+          Tick the box to continue
+        </p>
+      )}
 
       <p className="text-center text-sm leading-5 text-muted">
         Already have an account?{" "}

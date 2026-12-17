@@ -21,9 +21,9 @@ export function Navbar() {
         aria-label="Main navigation"
         className="mx-auto flex w-full max-w-content items-center justify-between gap-3 px-4 py-2 sm:px-8 sm:py-3 lg:py-4"
       >
-        <Logo className="shrink-0" imageClassName="w-32 sm:w-40 lg:w-48" />
+        <Logo className="shrink-0" imageClassName="w-32 sm:w-40 xl:w-48" />
 
-        <div className="hidden items-center gap-6 lg:flex">
+        <div className="hidden items-center gap-6 xl:flex">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -35,7 +35,7 @@ export function Navbar() {
           ))}
           <Link
             href="/login"
-            className="ml-64 rounded-sm text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            className="rounded-sm text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
             Log in
           </Link>
@@ -49,14 +49,14 @@ export function Navbar() {
 
         <Link
           href="/signup"
-          className="ml-auto inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-primary bg-primary px-4 text-sm font-semibold text-surface shadow-button transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+          className="ml-auto inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-primary bg-primary px-4 text-sm font-semibold text-surface shadow-button transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary xl:hidden"
         >
           Get Started <span aria-hidden="true">→</span>
         </Link>
 
         <button
           type="button"
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-transparent bg-surface text-foreground hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-transparent bg-surface text-foreground hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary xl:hidden"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
@@ -73,7 +73,7 @@ export function Navbar() {
       {menuOpen && (
         <div
           id="mobile-navigation"
-          className="absolute inset-x-0 top-full border-b border-border bg-surface px-6 py-4 shadow-card sm:px-8 lg:hidden"
+          className="absolute inset-x-0 top-full border-b border-border bg-surface px-6 py-4 shadow-card sm:px-8 xl:hidden"
         >
           <div className="mx-auto flex w-full max-w-content flex-col gap-2">
             {links.map((link) => (

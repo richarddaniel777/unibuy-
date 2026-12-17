@@ -18,6 +18,7 @@ type LoginPageProps = {
     next?: string | string[];
     confirmed?: string | string[];
     error?: string | string[];
+    reset?: string | string[];
   }>;
 };
 
