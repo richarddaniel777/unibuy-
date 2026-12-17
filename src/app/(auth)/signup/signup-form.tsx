@@ -2,7 +2,7 @@
 
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import Link from "next/link";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { publicEnv } from "@/lib/utils/env.public";
@@ -19,6 +19,9 @@ export function SignUpForm() {
   const [fields, setFields] = useState(EMPTY_FIELDS);
   const [showPasswords, setShowPasswords] = useState(false);
   const [captchaToken, setCaptchaToken] = useState("");
+  const [turnstileSize, setTurnstileSize] = useState<"compact" | "normal">(
+    "compact",
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [result, setResult] = useState<SignUpActionResult | null>(null);
   const [fieldErrors, setFieldErrors] = useState<
@@ -27,6 +30,21 @@ export function SignUpForm() {
   const turnstileRef = useRef<TurnstileInstance | undefined>(undefined);
   const submittingRef = useRef(false);
   const siteKey = publicEnv.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 480px)");
+    let previousSize: "compact" | "normal" = "compact";
+    const updateWidgetSize = () => {
+      const nextSize = mediaQuery.matches ? "compact" : "normal";
+      if (previousSize !== nextSize) setCaptchaToken("");
+      previousSize = nextSize;
+      setTurnstileSize(nextSize);
+    };
+
+    updateWidgetSize();
+    mediaQuery.addEventListener("change", updateWidgetSize);
+    return () => mediaQuery.removeEventListener("change", updateWidgetSize);
+  }, []);
 
   function updateField(field: keyof SignUpInput, value: string) {
     setFields((current) => ({ ...current, [field]: value }));
@@ -128,19 +146,26 @@ export function SignUpForm() {
         {showPasswords ? "Hide passwords" : "Show passwords"}
       </button>
 
-      <div className="grid gap-2">
+      <div className="grid min-w-0 gap-3">
         <span className="text-sm font-medium text-foreground">
           Security check
         </span>
         {siteKey ? (
-          <Turnstile
-            ref={turnstileRef}
-            siteKey={siteKey}
-            onSuccess={setCaptchaToken}
-            onExpire={() => setCaptchaToken("")}
-            onError={() => setCaptchaToken("")}
-            options={{ theme: "light", refreshExpired: "auto" }}
-          />
+          <div className="flex min-h-36 w-full min-w-0 flex-none items-start overflow-visible min-[481px]:min-h-16">
+            <Turnstile
+              key={turnstileSize}
+              ref={turnstileRef}
+              siteKey={siteKey}
+              onSuccess={setCaptchaToken}
+              onExpire={() => setCaptchaToken("")}
+              onError={() => setCaptchaToken("")}
+              options={{
+                theme: "light",
+                refreshExpired: "auto",
+                size: turnstileSize,
+              }}
+            />
+          </div>
         ) : (
           <p className="text-sm leading-5 text-muted" role="status">
             Security verification is unavailable right now.

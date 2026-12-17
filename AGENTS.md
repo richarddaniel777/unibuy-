@@ -16,3 +16,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Public pages are server-rendered with unique metadata, a canonical URL, and structured data where relevant. Private pages (dashboard, admin, login, sign-up) are noindex.
 - Images always have fixed dimensions; only the main hero image uses priority loading.
 - Before finishing any task, check it against the "Definition of done" list in /docs/STANDARDS.md and mention anything you could not meet.
+- Every page and server action under /dashboard must start with requireOnboardedSeller() from src/lib/auth/session.ts. Never rely only on the proxy or a layout.

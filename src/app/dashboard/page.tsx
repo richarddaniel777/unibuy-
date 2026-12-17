@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { Container } from "@/components/shared/container";
 import { LogoutButton } from "@/components/shared/logout-button";
-import { createClient } from "@/lib/supabase/server";
+import { requireOnboardedSeller } from "@/lib/auth/session";
+
+// Private page: needs the signed-in user before rendering; not indexed.
+export const instant = false;
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -13,22 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function DashboardPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) redirect("/login");
-
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("display_name, onboarding_completed")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (profile?.onboarding_completed !== true) {
-    redirect("/onboarding");
-  }
+  const { profile } = await requireOnboardedSeller("/dashboard");
 
   return (
     <main className="min-h-screen bg-background py-12 sm:py-16">

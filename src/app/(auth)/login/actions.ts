@@ -47,7 +47,7 @@ export async function loginAction(
 
   try {
     const supabase = await createClient();
-    const { error } = await supabase.auth.signInWithPassword({
+    const { data: signInData, error } = await supabase.auth.signInWithPassword({
       email: parsedInput.data.email,
       password: parsedInput.data.password,
       options: { captchaToken },
@@ -64,7 +64,19 @@ export async function loginAction(
       return { status: "error" };
     }
 
-    return { status: "success", redirectTo: getSafeRedirect(next) };
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("onboarding_completed")
+      .eq("id", signInData.user.id)
+      .maybeSingle();
+
+    return {
+      status: "success",
+      redirectTo:
+        profile?.onboarding_completed === true
+          ? getSafeRedirect(next)
+          : "/onboarding",
+    };
   } catch {
     return { status: "error" };
   }
